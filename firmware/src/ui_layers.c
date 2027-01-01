@@ -151,6 +151,9 @@ UI_SMALL static void step_down(uint32_t w)
     }
     t->seq_active = 1;
     fm1_irq_on();
+#ifdef PITERFLY_READER
+    if (ann_on()) sr_step(idx, 1);
+#endif
     sync_reload = 1;
 }
 UI_SMALL static void step_up(uint32_t w)
@@ -174,6 +177,9 @@ UI_SMALL static void step_up(uint32_t w)
         step_fill_set(t, idx, FC_NORM);
     }
     fm1_irq_on();
+#ifdef PITERFLY_READER
+    if (ann_on()) sr_step(idx, 0);
+#endif
     sync_reload = 1;
 }
 /* the drum sound the SEQ layer sets (KNOB 1): heard when it changes */
@@ -750,6 +756,10 @@ UI_SMALL static const char *lock_label(const track_t *t, uint32_t id)   /* the l
     return b;
 }
 
+static const char *const PSHORT[PUNCH_NFX] = {"loop 4", "loop 8", "loop16", "loop32", "stutt", "rev", "stop",
+                                              "half", "low", "high", "phone", "crush", "alias", "gate", "echo",
+                                              "wobble", "k low", "k mid", "k high", "rewind", "oct up", "flange",
+                                              "pan", "freeze", "loop8t", "mono", "fade"};
 static uint8_t layer_shown;                              /* the screen holds a layer (or a hold) */
 static const char *layer_sub_shown = "";                 /* the sub line last drawn (the host tests read it) */
 UI_SMALL static void layer_screen_draw(void)
@@ -784,10 +794,6 @@ UI_SMALL static void layer_screen_draw(void)
         str_cpy(sub, thr_req == 3u ? "rev + echo throw" : thr_req == 2u ? "echo throw" : thr_req ? "rev throw" : "hold + key",
                 sizeof sub);
         for (i = 0; i < PUNCH_NFX; i++) {
-            static const char *const PSHORT[PUNCH_NFX] = {"loop 4", "loop 8", "loop16", "loop32", "stutt", "rev", "stop",
-                                                          "half", "low", "high", "phone", "crush", "alias", "gate", "echo",
-                                                          "wobble", "k low", "k mid", "k high", "rewind", "oct up", "flange",
-                                                          "pan", "freeze", "loop8t", "mono", "fade"};
             int on = punch.req == (int8_t)i, black = i >= 16u;
             str_cpy(tl[i].lab, PSHORT[i], 8);
             tl[i].bg = on ? C_WHITE : black ? C_BLACK : TE_G1;

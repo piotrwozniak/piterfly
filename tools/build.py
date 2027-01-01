@@ -106,7 +106,8 @@ def generate():
     """generated headers (fonts, icons, tables, samples)"""
     GEN.mkdir(parents=True, exist_ok=True)
     tools = SRC / "tools"
-    cmds = [[tools / "gen_font.py", GEN / "felucca_font.h"],
+    cmds = [[tools / "gen_words.py", FW / "words.tsv", SRC / "web" / "words", GEN / "ann_words.h"],
+            [tools / "gen_font.py", GEN / "felucca_font.h"],
             [tools / "gen_icons.py", GEN / "felucca_icons.h"],
             [tools / "gen_tables.py", GEN / "felucca_tables.h"],
             [tools / "gen_samples.py", GEN / "felucca_samples.h"],
@@ -187,7 +188,10 @@ def build_loader():
 # ---- app
 
 def build_app():
-    flags = [*CFLAGS, "-Ifirmware/hal", "-Ifirmware/src", "-Ibuild/gen"]
+    # Limit implicit inlining and jump duplication in the app. Keep -Os and
+    # clang's separate threshold for explicitly inline DSP helpers.
+    flags = [*CFLAGS, "-Ifirmware/hal", "-Ifirmware/src", "-Ibuild/gen",
+             "-mllvm", "-inline-threshold=0", "-mllvm", "-jump-threading-threshold=0"]
     for flag in ("FELUCCA_FLASH", "FELUCCA_OTA", "FELUCCA_OTA_DRYRUN", "FELUCCA_CDC", "FELUCCA_UART",
                  "FELUCCA_USB_HOST", "FELUCCA_ICONS", "FELUCCA_SLICE", "FELUCCA_CPU1", "FELUCCA_LOGO_TEXT"):
         v = os.environ.get(flag)    # unset: the default in firmware/src/felucca.c

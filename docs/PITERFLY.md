@@ -1,8 +1,8 @@
-# piterfly 1.2.9 — zmiany względem SLOOP
+# piterfly 1.3.0 — zmiany względem SLOOP
 
-Piterfly to firmware dla **M-VAVE FM-1**, oparty na **SLOOP 2.8.5** i Felucca. Ma **sześć ścieżek syntezatora i dwie niezależne perkusje**. Wersja 1.2.9 kieruje nuty do sześciu syntezatorów przez jeden zasilany hub w trybie [USB MIDI Host](#usb-midi-host-bez-komputera).
+Piterfly to firmware dla **M-VAVE FM-1**, oparty na **SLOOP 2.8.5** i Felucca. Ma **sześć ścieżek syntezatora i dwie niezależne perkusje**. Wersja 1.3.0 dodaje [obsługę czytnika ekranu przez USB](ACCESSIBILITY-PL.md). W trybie USB Device głos odtwarza komputer. W trybie USB Host czytnik jest niedostępny, a FM-1 kieruje nuty do sześciu syntezatorów przez jeden zasilany hub w trybie [USB MIDI Host](#usb-midi-host-bez-komputera).
 
-**Wersja 1.2.9 jest zgodna z projektami od 1.2.0.** Format **FUNB** ma 6160 bajtów. Edytor używa protokołu **19**, a ustawienia formatu **PER4**. Pakiet wydania to `piterfly-1.2.9.fwsc`. [Informacje o wydaniu 1.2.9](RELEASE-1.2.9.md).
+**Wersja 1.3.0 jest zgodna z projektami od 1.2.0.** Format **FUNB** ma 6160 bajtów. Edytor używa protokołu **19**, a ustawienia formatu **PER4**. Pakiet wydania to `piterfly-1.3.0.fwsc`. [Informacje o wydaniu 1.3.0](RELEASE-1.3.0.md).
 
 **Gałki tracka i barwy:** na HOME, FX i pozostałych zwykłych stronach parametrów PRESETS wybiera track, a ALGORITHM zmienia jego barwę/preset (na perkusji — zestaw). W aktywnym edytorze NOTES oba pokrętła miały już funkcje: PRESETS nadal zmienia zoom, ALGORITHM wybiera track. SONG, menu ustawień i kombinacje z przytrzymanymi przyciskami zachowują swoje przypisania. Podczas swobodnego nagrania wybór tracka pozostaje zablokowany.
 
@@ -299,7 +299,7 @@ W serwisie, w sekcji MIDI THRU strony **What changes?**, dostępny jest angielsk
 | MIDI THRU | Routing, kanały, wyłączenie THRU, zwalnianie nut, USB/TRS i zachowanie ustawień |
 | Build | Kompilacja, limity pamięci i weryfikacja paczki `.fwsc` |
 
-Testy USB Host sprawdzają sześć odbiorników, ponowne wykrywanie portu i zmianę roli USB. [Informacje o wydaniu](RELEASE-1.2.9.md).
+Testy USB Host sprawdzają sześć odbiorników, ponowne wykrywanie portu i zmianę roli USB. [Informacje o wydaniu](RELEASE-1.3.0.md).
 
 Najważniejsze testy 6+2: [two_drums_test.c](../tests/two_drums_test.c), [test_two_drums.mjs](../web/test_two_drums.mjs), [preview_test.mjs](../tests/preview_test.mjs). Pozostałe regresje obejmują też historyczne konfiguracje: [pattern_bank_test.c](../tests/pattern_bank_test.c), [pattern24_test.c](../tests/pattern24_test.c), [pattern24_migration_test.c](../tests/pattern24_migration_test.c), [arranger_test.c](../tests/arranger_test.c), [save_safety_test.c](../tests/save_safety_test.c), [ui_pages_test.c](../tests/ui_pages_test.c), [test_web.mjs](../web/test_web.mjs).
 

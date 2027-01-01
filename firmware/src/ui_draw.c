@@ -142,6 +142,9 @@ UI_SMALL static void draw_column(uint32_t c, const char *label, const char *val,
 {
     char l[8], v[8], u[8], key[32];
     int32_t x, gw = 52, fx;
+#ifdef PITERFLY_READER
+    if (ann_on()) sr_dial(c, label, val, unit);
+#endif
     if (ratio > 1000) ratio = 1000;
     if (icon == ICON_AUTO)
         icon = icon_for_label(label);

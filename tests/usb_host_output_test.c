@@ -146,12 +146,18 @@ static void mock_write(uint32_t reg, uint32_t val)
 static uint32_t ota_now_ms(void) { return fm1_ms; }
 static void ota_idle(void) { fm1_ms++; }
 
+#include "../firmware/src/version.h"
+#include "../firmware/src/reader_usb.c"
+static int reader_busy(void) { return 0; }
+
 static void device_payload_test(void)
 {
     const uint8_t message[] = {0xF0, 1, 0xF7};
     const int32_t samples[] = {123, -456};
     assert(!uh.on && usb.up);
     usb.config = 1;
+    const uint8_t hello[]={0x7d,0x53,0x52,1,1};
+    assert(ann_frame(hello,sizeof hello,fm1_ms) && ann_on() && so_w!=so_r);
     uac_stream(1);
     uac.flowing = 1;
     uac_render_start();
@@ -173,6 +179,9 @@ static void host_payload_test(void)
     const int32_t samples[] = {123, -456};
     assert(uh.on && !usb.config && !usb.up && !usb.ota_req && !uac.alt && !uac.feed);
     memcpy(before, uh_links, sizeof before);
+    assert(ann_wire_send(message,sizeof message)==-1);
+    ann_say("Must not touch the host union",0,ANN_NOW);
+    assert(so_r==so_w);
     assert(ota_wire_send(message, sizeof message) == -1 && !ota_frame_get(&frame, &n));
     uac_render_start(); uac_tap(samples, 1); uac_service();
     assert(!memcmp(before, uh_links, sizeof before));

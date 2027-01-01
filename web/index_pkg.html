@@ -66,6 +66,16 @@
   .docs-entry .docs-arrow { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 32px; }
   .docs-entry:hover { background: var(--yellow); }
   .docs-entry:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  a[data-t="edOffline"] { display: inline-block; padding-block: 6px; }
+  .reader { margin: 0 0 24px; }
+  .reader summary { display: flex; align-items: center; gap: 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
+  .reader summary::-webkit-details-marker { display:none; }
+  .reader summary::after { content: "+" / ""; margin-left: auto; font-size: 24px; }
+  .reader[open] summary::after { content: "−" / ""; }
+  .reader svg { flex: none; }
+  .reader summary:focus-visible, .reader a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .reader a { color: inherit; text-decoration: underline; }
+  .reader p { margin: 10px 0 0 58px; }
 </style>
 </head>
 <body>
@@ -75,7 +85,22 @@
   <!--STUDIO_GUIDE-->
   <!--BANNER-->
   <h1 data-t="heading">Firmware for the M-VAVE FM-1</h1>
-  <p class="lead" data-t="lead">Piterfly <!--VERSION-->: six synth parts and two independent drum tracks, 24 patterns, 128 SONG positions and up to eight named songs in a shared 352 KiB pool. Load from a list, delete and export songs to your computer. New projects required; user-sample banks are reclaimed.</p>
+  <p class="lead" data-t="lead">Piterfly <!--VERSION-->: six synth parts and two independent drum tracks, 24 patterns, 128 SONG positions and up to eight named songs in a shared 352 KiB pool. Load from a list, delete and export songs to your computer. Back up older projects and user samples before updating.</p>
+  <!--READER-->
+  <details class="reader">
+    <summary>
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="22" fill="var(--yellow)"/>
+        <circle cx="22" cy="10" r="3.3"/>
+        <path d="M10 15Q22 20 34 15M22 18V24M16 35L22 24L28 35" stroke="black" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span data-t="readerTitle">USB screen reader support</span>
+    </summary>
+    <p data-t="readerHelp"></p>
+    <p><a href="https://charlesvestal.github.io/fm1-reader/" data-t="readerLink">Open FM-1 Screen Reader</a></p>
+    <!--WORDS_DOWNLOAD-->
+  </details>
+  <!--/READER-->
   <a class="docs-entry" href="../changes/">
     <span class="docs-eyebrow" data-t="docsLabel">Piterfly documentation</span>
     <strong data-t="changes">piterfly vs SLOOP — what changes?</strong>
@@ -165,8 +190,12 @@ const TEXT = {
     "stockFinish": "The FM-1 is in SLOOP's update mode. Press Install to finish the SLOOP update first, then return to the official V15.",
     "pageTitle": "piterfly installer",
     "language": "Language",
+    "readerTitle": "USB screen reader support",
+    "readerHelp": "Blind and low-vision players can hear the FM-1 controls in English from version 1.3.0. Connect the FM-1 in USB Device mode. Open the reader in Chrome or Edge, choose Connect and allow MIDI access. Select My own screen reader for VoiceOver or NVDA, or use the page’s voice. Choose Read the whole screen to hear the current controls.",
+    "readerLink": "Open FM-1 Screen Reader",
+    "wordsDownload": "Download the dictionary for Use a words file",
     "heading": "Firmware for the M-VAVE FM-1",
-    "lead": "Piterfly <!--VERSION-->: six synth parts and two independent drum tracks, 24 patterns, 128 SONG positions and up to eight named songs in a shared 352 KiB pool. Load from a list, delete and export songs to your computer. New projects required; user-sample banks are reclaimed.",
+    "lead": "Piterfly <!--VERSION-->: six synth parts and two independent drum tracks, 24 patterns, 128 SONG positions and up to eight named songs in a shared 352 KiB pool. Load from a list, delete and export songs to your computer. Back up older projects and user samples before updating.",
     "sounds": "sounds, 12 engines, factory samples",
     "kits": "drum kits, 909 to afro, + your own",
     "effects": "punch-in fx: hold fx + key",
@@ -229,8 +258,12 @@ const TEXT = {
     "stockFinish": "FM-1 jest w trybie aktualizacji SLOOP. Najpierw naciśnij Zainstaluj, aby ją dokończyć, a potem wróć do oficjalnego V15.",
     "pageTitle": "Instalator piterfly",
     "language": "Język",
+    "readerTitle": "Obsługa czytnika ekranu przez USB",
+    "readerHelp": "Od wersji 1.3.0 osoby niewidome i słabowidzące mogą słuchać angielskich opisów funkcji FM-1. Podłącz urządzenie w trybie USB Device. Otwórz czytnik w Chrome lub Edge, wybierz Connect i zezwól na dostęp do MIDI. Wybierz My own screen reader dla VoiceOver lub NVDA albo głos strony. Read the whole screen odczyta bieżący ekran.",
+    "readerLink": "Otwórz FM-1 Screen Reader",
+    "wordsDownload": "Pobierz słownik do opcji Use a words file",
     "heading": "Firmware dla M-VAVE FM-1",
-    "lead": "Piterfly <!--VERSION-->: sześć syntezatorów i dwie niezależne perkusje, 24 patterny, 128 pozycji SONG i do ośmiu nazwanych songów we wspólnej puli 352 KiB. Lista, zapis, wczytywanie, usuwanie i eksport na komputer. Wymaga nowych projektów; banki sampli użytkownika przeznaczono na songi.",
+    "lead": "Piterfly <!--VERSION-->: sześć syntezatorów i dwie niezależne perkusje, 24 patterny, 128 pozycji SONG i do ośmiu nazwanych songów we wspólnej puli 352 KiB. Lista, zapis, wczytywanie, usuwanie i eksport na komputer. Przed aktualizacją zrób kopię starszych projektów i własnych sampli.",
     "sounds": "brzmienia, 12 silników, sample fabryczne",
     "kits": "zestawy perkusyjne, od 909 po afro, + własne",
     "effects": "efekty chwilowe: przytrzymaj FX + klawisz",
@@ -293,8 +326,12 @@ const TEXT = {
     "stockFinish": "El FM-1 está en el modo de actualización de SLOOP. Pulsa Instalar para terminarla antes de volver al V15 oficial.",
     "pageTitle": "Instalador de piterfly",
     "language": "Idioma",
+    "readerTitle": "Lector de pantalla por USB",
+    "readerHelp": "Desde la versión 1.3.0 las personas ciegas o con baja visión pueden escuchar los controles en inglés. Conecta el FM-1 en modo USB Device. Abre el lector en Chrome o Edge, elige Connect y permite el acceso MIDI. Selecciona My own screen reader para VoiceOver o NVDA o usa la voz de la página. Read the whole screen lee la pantalla actual.",
+    "readerLink": "Abrir FM-1 Screen Reader",
+    "wordsDownload": "Descargar el diccionario para Use a words file",
     "heading": "Firmware para el M-VAVE FM-1",
-    "lead": "Piterfly <!--VERSION-->: seis sintetizadores y dos baterías independientes, 24 patrones, 128 posiciones SONG y hasta ocho canciones con nombre en 352 KiB compartidos. Carga de la lista, borra y exporta al ordenador. Requiere proyectos nuevos; se reutilizan los bancos de muestras del usuario.",
+    "lead": "Piterfly <!--VERSION-->: seis sintetizadores y dos baterías independientes, 24 patrones, 128 posiciones SONG y hasta ocho canciones con nombre en 352 KiB compartidos. Carga de la lista, borra y exporta al ordenador. Guarda una copia de los proyectos antiguos y de tus muestras antes de actualizar.",
     "sounds": "sonidos, 12 motores, muestras de fábrica",
     "kits": "kits de batería, de 909 a afro, + los tuyos",
     "effects": "efectos momentáneos: mantén FX + una tecla",

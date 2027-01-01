@@ -5,7 +5,7 @@ Repository: <https://github.com/piotrwozniak/piterfly> (public).
 Installer: `webapp/installer/`; editor: `webapp/editor/`; guide: `webapp/changes/`.
 
 The manual `Deploy piterfly Pages (manual)` workflow takes a `release_tag`,
-currently `1.2.9`. Publish that stable GitHub Release first, with all artifacts
+currently `1.3.0`. Publish that stable GitHub Release first, with all artifacts
 covered by its `SHA256SUMS`. Then run the workflow from `main`.
 
 It downloads the release, verifies every checksum and generates the site from
@@ -17,7 +17,7 @@ The deploy job alone has Pages/OIDC write permissions. No push or tag runs deplo
 
 In Settings → Pages, keep GitHub Actions as the source. The `github-pages`
 environment can require owner approval. Run Actions → Deploy piterfly Pages
-(manual) → Run workflow, branch `main`, release_tag `1.2.9`.
+(manual) → Run workflow, branch `main`, release_tag `1.3.0`.
 After deployment, compare the public installer package SHA-256 with the Release
 asset. No custom domain is configured.
 

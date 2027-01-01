@@ -50,6 +50,17 @@ static struct { uint32_t magic, stage, page, home, ui_frames; } felucca_dbg;
 static int16_t scope_buf[SCOPE_N], scope_bufr[SCOPE_N];
 static uint32_t scope_w;
 #include "../firmware/src/panel.c"
+#ifdef PITERFLY_READER
+#include "../firmware/src/version.h"
+#include "../firmware/src/reader_usb.c"
+/* The host simulator has no SIE. Supply menu state only. The USB role
+ * handover itself is exercised by usb_host_output_test. */
+#undef FELUCCA_USB_HOST
+#define FELUCCA_USB_HOST 1
+enum { UH_MSG_NOMIDI=4, UH_MSG_LOW=5 };
+static struct { int want, run, on, multi, msg; } uh;
+static void usb_host_switch(unsigned on) { uh.want=on; }
+#endif
 #include "../firmware/src/ui.c"
 #include "../firmware/src/ui_song.c"
 #include "../firmware/src/ui_studio.c"
@@ -144,6 +155,9 @@ static uint32_t ota_now_ms(void) { return fm1_ms; }
 static void rx_take(void);
 static void ota_idle(void) { rx_take(); }             /* the host takes the replies */
 #include "../firmware/src/editor.c"
+#ifdef PITERFLY_READER
+#include "../firmware/src/accessibility.c"
+#endif
 #include "../firmware/src/splash.c"
 
 /* ---- the harness: frames, replies */

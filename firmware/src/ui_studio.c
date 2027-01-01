@@ -102,6 +102,10 @@ UI_SMALL static void te_dials(int32_t y0, const char *const lab[4], const char *
                      uint32_t sig, uint32_t *cache)
 {
     uint32_t k;
+#ifdef PITERFLY_READER
+    if (ann_on())
+        for (k = 0; k < 4u; k++) sr_dial(k, lab[k], val[k], "");
+#endif
     sig = studio_hash(sig, ui.msg_t ? ui.msg : "");
     for (k = 0; k < 4u; k++) {
         sig = studio_hash(sig * 7u + (uint32_t)ratio[k] + (ui.hot_t && ui.hot_col == k) * 5003u, lab[k]);
@@ -582,6 +586,9 @@ UI_SMALL static void grid_key(uint32_t k)
         TDRUM_UI->seq_active = 1;
     }
     fm1_irq_on();
+#ifdef PITERFLY_READER
+    if (ann_on()) sr_step(idx,dstep_has(st,drum_lane));
+#endif
     sync_reload = 1;                                    /* (2.7.1: not heard: the pattern plays it) */
 }
 

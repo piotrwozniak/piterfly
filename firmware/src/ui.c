@@ -118,6 +118,9 @@ UI_SMALL static void ui_say(const char *a, const char *b)
     n = str_len(ui.msg);
     str_cpy(ui.msg + n, b, sizeof ui.msg - n);
     ui.msg_t = 40;
+#ifdef PITERFLY_READER
+    if (ann_on()) sr_message(a, b);
+#endif
 }
 
 UI_SMALL static void ui_message(const char *s) { ui_say(s, ""); }

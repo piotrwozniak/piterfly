@@ -53,8 +53,12 @@ def check(site, release):
             raise ValueError(f'Symlink in Pages artifact: {p}')
         if p.is_file():
             rel = p.relative_to(site)
-            if rel.parts[0] not in ('index.html', 'install-24-patterns.html', 'webapp', 'firmware', 'source') or any(x.startswith('.') for x in rel.parts):
+            if rel.parts[0] not in ('index.html', 'install-24-patterns.html', 'webapp', 'firmware', 'source', 'words') or any(x.startswith('.') for x in rel.parts):
                 raise ValueError(f'Unexpected file in public artifact: {rel}')
+            if rel.parts[0] == 'words':
+                expected = hashlib.sha256(p.read_bytes()).hexdigest()[:10] + '.json'
+                if rel.parts != ('words', expected) or json.loads(p.read_bytes()).get('format') != 1:
+                    raise ValueError(f'Unexpected reader dictionary: {rel}')
             if p.suffix == '.html':
                 Links(urljoin(BASE, rel.as_posix())).feed(p.read_text())
 

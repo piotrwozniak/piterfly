@@ -37,6 +37,7 @@ mkdir -p build/gen
 [ build/gen/felucca_tables.h -nt tools/gen_tables.py ] || python3 tools/gen_tables.py build/gen/felucca_tables.h
 [ build/gen/felucca_fm6.h -nt tools/gen_fm6_patches.py ] || python3 tools/gen_fm6_patches.py build/gen/felucca_fm6.h
 [ build/gen/sloop_logo.h -nt tools/gen_logo.py ] || python3 tools/gen_logo.py build/gen/sloop_logo.h
+run "FM-1 screen reader, speech dump and scripts" sh tests/run_reader.sh
 $CC -O1 -g -w -fsanitize=address,undefined -fno-sanitize=shift-base,signed-integer-overflow -fno-sanitize-recover=all -Ibuild/gen -Ifirmware/src -Ifirmware/hal -o "$OUT/splash_restore_test" tests/splash_restore_test.c -lm
 run "approved arcade splash: lossless packing, exact pixels and scratch bounds" "$OUT/splash_restore_test"
 
@@ -168,7 +169,7 @@ run "TRS MIDI parser" "$OUT/midi_uart_test"
 $CC -Ifirmware/hal -o "$OUT/encoder_test" tests/encoder_test.c
 run "knobs: one click = one step (slow, fast, pauses, bounce)" "$OUT/encoder_test"
 HALF=$(sed -n 's/^#define HALF_FRAMES \([0-9]*\).*/\1/p' firmware/src/core.h)
-$CC -g -fsanitize=address,undefined -fno-sanitize-recover=all -o "$OUT/usb_host_output_test" tests/usb_host_output_test.c
+$CC -g -fsanitize=address,undefined -fno-sanitize-recover=all -Ibuild/gen -o "$OUT/usb_host_output_test" tests/usb_host_output_test.c
 run "USB MIDI host: six ports, routing, retry, note cleanup and role handover" "$OUT/usb_host_output_test"
 $CC -DT_CDC=1 -DHALF_FRAMES=$HALF -o "$OUT/uac_test" tests/uac_test.c -lm
 run "USB audio input: descriptors (with CDC), ring and packets" "$OUT/uac_test"

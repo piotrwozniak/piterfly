@@ -1379,7 +1379,13 @@ UI_SMALL static void panel_setup(void)
         draw_text_box(0, 80, 240, &FONT_S, "PRESS", C_GRAY, 1);
         draw_text_box(0, 100, 240, &FONT_L, B_NAME[i], C_WHITE, 1);
         t0 = fm1_ms;
+#ifdef PITERFLY_READER
+        ann_say("Press ", B_NAME[i], ANN_NOW);
+#endif
         while (!(p & ~used)) {
+#ifdef PITERFLY_READER
+            reader_calibrate("Press ", B_NAME[i]);
+#endif
             fm1_wdt_feed();
             p |= fm1_input_edges(0);
             if (fm1_ms - t0 > SETUP_IDLE_MS)
@@ -1400,7 +1406,13 @@ UI_SMALL static void panel_setup(void)
         for (e = 0; e < 7u; e++)
             fm1_enc_take(e);
         t0 = fm1_ms;
+#ifdef PITERFLY_READER
+        ann_say("Turn right ", E_NAME[i], ANN_NOW);
+#endif
         for (;;) {
+#ifdef PITERFLY_READER
+            reader_calibrate("Turn right ", E_NAME[i]);
+#endif
             fm1_wdt_feed();
             if (fm1_ms - t0 > SETUP_IDLE_MS)
                 goto timeout;

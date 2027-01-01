@@ -78,7 +78,7 @@ static void slicer_start(uint32_t pos)   /* seq_start: step 0 of every track, po
     }
 }
 
-static uint32_t sl_pattern(const track_t *t) { return SL_PAT[(uint32_t)(t->p[P_SLPAT] - 1) % SL_NPAT]; }
+static inline uint32_t sl_pattern(const track_t *t) { return SL_PAT[(uint32_t)(t->p[P_SLPAT] - 1) % SL_NPAT]; }
 
 /* the step clock enters the next step */
 static void sl_enter(const track_t *t, sl_t *s)

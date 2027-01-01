@@ -1,12 +1,14 @@
 <p align="center"><img src="assets/piterfly/arcade-web.png" alt="piterfly" width="240"></p>
 
-# piterfly 1.2.9 for M-VAVE FM-1
+# piterfly 1.3.0 for M-VAVE FM-1
 
-An alternative operating system based on **SLOOP 2.8.5** and Felucca. Version 1.2.9 has **six synth parts and two independent drum tracks**.
+An alternative operating system based on **SLOOP 2.8.5** and Felucca. It has **six synth parts and two independent drum tracks**.
 
-**Release 1.2.9** routes six synth tracks to six ports of a powered USB MIDI hub.
+**New in 1.3.0** — Connect the FM-1 in USB Device mode to hear English descriptions with [FM-1 Screen Reader](https://charlesvestal.github.io/fm1-reader/). Use your computer’s screen reader or the page’s voice. Physical FM-1 testing with VoiceOver and NVDA is pending.
 
-[Polska instrukcja](docs/PITERFLY.md) · [Track controls](docs/TRACKS.md) · [1.2.9 notes](docs/RELEASE-1.2.9.md) · [Granular controls](docs/LIVE-GRANULAR.md)
+[Screen reader setup](docs/ACCESSIBILITY.md) · [Czytnik ekranu po polsku](docs/ACCESSIBILITY-PL.md) · [Measurements](docs/ACCESSIBILITY-AUDIT.md)
+
+[Polska instrukcja](docs/PITERFLY.md) · [Track controls](docs/TRACKS.md) · [1.3.0 notes](docs/RELEASE-1.3.0.md) · [Granular controls](docs/LIVE-GRANULAR.md)
 
 ## Tracks and controls
 
@@ -48,14 +50,14 @@ For a computer setup, turn USB HOST off and connect the keyboard, FM-1 and exter
 
 [USB MIDI Host setup](GUIDE.md#play-a-usb-synth-from-the-fm-1) · [Mac/MidiPipe setup](web/midipipe.html) · [MIDI protocol](web/EDITOR_PROTOCOL.md)
 
-## Build version 1.2.9
+## Build version 1.3.0
 
 ```sh
-sh build.sh --release 1.2.9
+sh build.sh --release 1.3.0
 sh tests/run_tests.sh
 ```
 
-The local firmware package is `build/felucca-1.2.9.fwsc`. Use an editor supporting **protocol 19**; the 1.2.0 editor remains compatible. See [BUILDING.md](BUILDING.md) for dependencies and [release notes](docs/RELEASE-1.2.9.md). [Download release 1.2.9](https://github.com/piotrwozniak/piterfly/releases/tag/1.2.9) or use the [public installer](https://piotrwozniak.github.io/piterfly/webapp/installer/). The local bundle is `build/releases/piterfly-1.2.9/`, including firmware, exact sources, licences and checksums.
+The local firmware package is `build/felucca-1.3.0.fwsc`. Use an editor supporting **protocol 19**; the 1.2.0 editor remains compatible. See [BUILDING.md](BUILDING.md) for dependencies and [release notes](docs/RELEASE-1.3.0.md). [Download release 1.3.0](https://github.com/piotrwozniak/piterfly/releases/tag/1.3.0) or use the [public installer](https://piotrwozniak.github.io/piterfly/webapp/installer/). The local bundle is `build/releases/piterfly-1.3.0/`, including firmware, exact sources, licences and checksums.
 
 **Compatible with 1.2.0 projects.** This version uses **FUNB, 6,160 bytes**, and deliberately does not import FUN1–FUNA projects. Settings remain **PER4**. All four user-sample banks now store patterns and named songs; factory samples remain. The updater identity remains **FM-1_1120101**. Song import replaces all 24 pattern slots and the working loop, including empty slots.
 

@@ -63,6 +63,10 @@
 #include "seq.c"
 #include "audio.c"
 #include "cpu1.c"           /* the second core: boot, self-test, state (ABOUT, console) */
+#if FELUCCA_OTA
+#define PITERFLY_READER 1
+#include "reader_usb.c"
+#endif
 #include "panel.c"
 #include "ui.c"
 #include "ui_song.c"
@@ -195,6 +199,7 @@ static void ota_commit(const uint8_t *parm)
 #endif
 #if FELUCCA_OTA
 #include "editor.c"          /* web editor SysEx (needs the OTA SysEx plumbing) */
+#include "accessibility.c"
 #endif
 #if FELUCCA_CDC
 #include "console.c"

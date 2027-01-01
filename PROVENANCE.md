@@ -1,9 +1,9 @@
 # piterfly — distribution-tree provenance
 
-Piterfly 1.2.9 public source export prepared on 2026-11-27. It includes the 6+2 track layout, FUNB projects, a named-song library and USB MIDI routing to six ports of a powered hub.
+Piterfly 1.3.0 public source export prepared on 2027-01-01. It includes the 6+2 track layout, FUNB projects, a named-song library and USB MIDI routing to six ports of a powered hub.
 
 This tree derives from `piotrwozniak/fm1-piterfly`, private source commit
-`a0509e725118090819784961669bf8d45a604418`. That project modifies SLOOP 2.8.5,
+`b920aaf380bdfe80b822773099f91861a2d32aed`. That project modifies SLOOP 2.8.5,
 upstream commit `bac9c05ea7627449405aa10e48da21d75b6c8c56` from
 <https://github.com/isod89/sloop-fm1>, based on Felucca by Leo Kuroshita
 (@kurogedelic), Hügelton Instruments. The initial export was a plain source directory, without a Git repository or copied .git.
@@ -127,3 +127,7 @@ Adds USB MIDI Host output and the USB menu. The host implementation includes MPL
 ## Version 1.2.9
 
 Adds six-port USB MIDI Host routing and shares USB payload memory between host and device modes. The icon atlas shares identical pixel rows. The release includes firmware-rendered USB menu screenshots and retains the project and editor formats.
+
+## Version 1.3.0
+
+Adds English screen descriptions over USB MIDI. The two unmodified fm1-base files by Charles Vestal are covered by MPL-2.0. See THIRD_PARTY_NOTICES.md and docs/ACCESSIBILITY-AUDIT.md for attribution, revisions, host measurements and outstanding device tests. The browser reader runs separately. The Tonitor measurement script requires an external checkout and ships no Tonitor assets.

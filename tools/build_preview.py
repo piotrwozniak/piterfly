@@ -26,6 +26,8 @@ def main():
         sys.exit('Install Emscripten (macOS: brew install emscripten), or clang and lld (wasm-ld).')
     GEN.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools/gen_words.py'), str(ROOT / 'firmware/words.tsv'),
+                    str(ROOT / 'web/words'), str(GEN / 'ann_words.h')], check=True)
     for script, header in [('gen_tables.py', 'felucca_tables.h'), ('gen_samples.py', 'felucca_samples.h'),
                            ('gen_drumkits.py', 'felucca_drumkits.h'), ('gen_fm6_patches.py', 'felucca_fm6.h')]:
         subprocess.run([sys.executable, str(ROOT / 'tools' / script), str(GEN / header)], cwd=ROOT, check=True)

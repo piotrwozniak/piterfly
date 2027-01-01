@@ -1241,19 +1241,32 @@ UI_SMALL static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes b
     ed_send();
 }
 
-/* main loop: editor frames first; anything else stays for ota_service() */
-UI_SMALL static void ed_service(void)
+/* Inspect exactly one pending frame. Return 1 only when that same frame
+ * is still queued for OTA. A new arrival during ed_sync waits for the next
+ * poll, including in the fast UI loop. */
+UI_SMALL static int ed_service(void)
 {
     const uint8_t *p;
     uint32_t n;
-    ed_sync();                                             /* v2 pushes (while watched) */
-    if (!ota_frame_get(&p, &n) || n < 4u || p[0] != ED_HDR0 || p[1] != ED_HDR1 || p[2] != ED_HDR2)
-        return;
+    int ready = ota_frame_get(&p, &n);
+#ifdef PITERFLY_READER
+    if (ready && reader_take(p, n))
+        ready = 0;
+#endif
+    ed_sync();
+    if (!ready)
+        return 0;
+    if (n < 4u || p[0] != ED_HDR0 || p[1] != ED_HDR1 || p[2] != ED_HDR2)
+        return 1;
+#ifdef PITERFLY_READER
+    if (p[3] == ED_SONG_LIBRARY && n >= 5u && (p[4] == 4u || p[4] == 5u))
+        reader_export_until = fm1_ms + 1000u;
+#endif
     ed_w.last_ms = fm1_ms;                                 /* any request keeps WATCH alive */
     if (p[3] >= ED_SMP_BEGIN) {                            /* large frames: handled in place, then freed */
         ed_handle(p, n);
         ota_frame_done();
-        return;
+        return 0;
     }
     {
         static uint8_t f[64];
@@ -1263,4 +1276,5 @@ UI_SMALL static void ed_service(void)
         ota_frame_done();                                  /* free the frame buffer before replying */
         ed_handle(f, k);
     }
+    return 0;
 }

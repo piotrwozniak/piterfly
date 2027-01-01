@@ -13,6 +13,7 @@
 static union {
     uint8_t st[4096 - 256];                  /* ST_PAYLOAD_MAX (storage.c) */
     int16_t vis[2][512];                     /* VIS_FFT (ui_vis.c): left, right */
+    char speech[161];                        /* UI only, consumed within sr_dial, sr_step or sr_frame */
     int16_t snap[512];                       /* SCOPE_N (ui_draw.c) */
 } main_scratch
 #ifdef __APPLE__

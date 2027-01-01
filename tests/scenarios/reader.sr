@@ -1,0 +1,30 @@
+listen
+where
+said Home 1-4
+wait 16
+said Tempo
+track 3
+said Track 3
+track 7
+said drums kit
+track 8
+said Track 8
+toast SONG SAVED
+said SONG SAVED
+toast NO SPACE: EXPORT/DELETE
+said NO SPACE
+toast OCT- AGAIN: DELETE
+said DELETE
+toast CH 2 = TRACK 3
+toast CC74 = T1 FLT
+toast MIDI PLAYS TRACK 7
+toast SAVED PATTERN F4
+toast LOADED PATTERN B2
+toast EMPTY PATTERN C3
+toast UPDATE MODE CANCELLED
+toast AGAIN: A1
+toast ERASE AGAIN: F4
+toast AGAIN: ERASE
+toast AGAIN: SAVE
+toast EMPTY C3
+toast NEXT: E4

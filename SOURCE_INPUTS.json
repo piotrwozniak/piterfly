@@ -1,5 +1,5 @@
 {
-  "origin_commit": "51d6dfd5aa7856bf8e3b76ded7aa2e48db763f9d",
+  "origin_commit": "b920aaf380bdfe80b822773099f91861a2d32aed",
   "tracking": "sealed preferred-source files; Git metadata excluded",
   "files": {
     ".gitattributes": {
@@ -8,7 +8,7 @@
       "executable": false
     },
     ".github/workflows/pages.yml": {
-      "sha256": "b49015e0dab8774c8b2f5e4580ebf3611e7b1a754e0d22e5bceeaab309352087",
+      "sha256": "b16c2492b73e9179f40f77367befdaf3db5ccb70468f913d8faa9e8b81bb875f",
       "bytes": 2667,
       "executable": false
     },
@@ -18,7 +18,7 @@
       "executable": false
     },
     "BUILDING.md": {
-      "sha256": "f6cc25805a24dacf5d10c9f3ea2ab289822b799a3f105dbb161315cd27d6db7b",
+      "sha256": "87f2ed459ab111680aa43b79a972aca2ee56413ce60e9b3ba51545d830abd045",
       "bytes": 6991,
       "executable": false
     },
@@ -123,12 +123,12 @@
       "executable": false
     },
     "PROVENANCE.md": {
-      "sha256": "86ae25cac6d9b0f61129a37b867d0f460d2813a803770ad178132d883869740c",
-      "bytes": 9236,
+      "sha256": "82e3630c08b512bdd2e4b97d622b7767234356d721a802da96db858587397fbb",
+      "bytes": 9640,
       "executable": false
     },
     "PUBLIC_EXPORT.json": {
-      "sha256": "bf092557886b4521880a9d1d72be5db8a01e0d6f07d9986ec2a375caa841203b",
+      "sha256": "b0f82fe39e878d4eaf9a7714c5cf768e4d467926baa71b27630aa4325872a9b6",
       "bytes": 104765,
       "executable": false
     },
@@ -138,8 +138,8 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "40a5ff827fcc5d8a26ef1f470242f0c338e7a67227f75db5e46b8cc8bb3b87c4",
-      "bytes": 7371,
+      "sha256": "e848f47113ba6980240f57629e9de9d0d2208e0d9e21396d30980f5f05f03812",
+      "bytes": 7702,
       "executable": false
     },
     "SLOOP.md": {
@@ -148,8 +148,8 @@
       "executable": false
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "1feb4db43b8f0352e41fd4d513fc88f41592f75445b5b6954b59c5a8fd9548db",
-      "bytes": 3822,
+      "sha256": "a3a40564e0154c17b593252f6bea4d28b3d073ed6c5bf4666c8247e084e20e50",
+      "bytes": 4153,
       "executable": false
     },
     "assets/fonts/Terminus-LICENSE.txt": {
@@ -847,8 +847,23 @@
       "bytes": 0,
       "executable": false
     },
+    "docs/ACCESSIBILITY-AUDIT.md": {
+      "sha256": "5655a0cd80d2adf58a3bc2d809fb1b6b5526db48a00566ae290e8fe6b10ee30e",
+      "bytes": 13936,
+      "executable": false
+    },
+    "docs/ACCESSIBILITY-PL.md": {
+      "sha256": "0f417aa2318addd89e4d72ba2fb097d47ba73b06d03144481f3fa7a507afaf3e",
+      "bytes": 5324,
+      "executable": false
+    },
+    "docs/ACCESSIBILITY.md": {
+      "sha256": "1ac7c4839efba9f7e20b488a01411cc8f073f6c609963ce61a15330375754794",
+      "bytes": 7244,
+      "executable": false
+    },
     "docs/DEPLOYMENT.md": {
-      "sha256": "3372d971c06337f8ef4fb79cbc3b99ca4aad3e71dd5960b17549e2ffd912acd4",
+      "sha256": "2ef6da4a3cdafb059433dbe2e4b5a684b1f2ddfbbd8ddf0a2830e6623f51b94f",
       "bytes": 2046,
       "executable": false
     },
@@ -878,8 +893,8 @@
       "executable": false
     },
     "docs/PITERFLY.md": {
-      "sha256": "921ac3c241e08625afeaf2790a5ea5db0829828661721e59571c113f22a94fc0",
-      "bytes": 36571,
+      "sha256": "97aad073ab75f27f5c93b1bf5f2e639532679251287bc14dec4e741cdd22acb5",
+      "bytes": 36735,
       "executable": false
     },
     "docs/PUBLICATION-1.0.1.md": {
@@ -980,6 +995,11 @@
     "docs/RELEASE-1.2.9.md": {
       "sha256": "4515483e4d4c64a8758c7cc8c4b14a80cdcb2318e6a23a319f1d31e190d92fad",
       "bytes": 1948,
+      "executable": false
+    },
+    "docs/RELEASE-1.3.0.md": {
+      "sha256": "7a915e50cd7ca458c617fc44c429b3cac11cd04da02be877d7bcf01b129c6f7f",
+      "bytes": 1621,
       "executable": false
     },
     "docs/SCREENSHOTS-1.1.0.md": {
@@ -1157,6 +1177,16 @@
       "bytes": 855,
       "executable": false
     },
+    "firmware/src/accessibility.c": {
+      "sha256": "70f4ce9cd031bdf4d8887587a3346048ab7b69f989171330a684a4e5f3b03d05",
+      "bytes": 12662,
+      "executable": false
+    },
+    "firmware/src/announce.c": {
+      "sha256": "9feb09842e91eed85eb0f3621f53080d3ed6472e706a29ed6bd20ffae13fab6b",
+      "bytes": 6632,
+      "executable": false
+    },
     "firmware/src/arranger.c": {
       "sha256": "c7c5a1bd2c5f6deeb6014c47e773bbd6b339f49745c6bb8d79be3dde7c10ca70",
       "bytes": 823,
@@ -1223,8 +1253,8 @@
       "executable": false
     },
     "firmware/src/editor.c": {
-      "sha256": "9ca277711fc56c94c63ddfc8645454874208d715142572a87a39e3a54b6f07bb",
-      "bytes": 51657,
+      "sha256": "844fc198db1dd31d237ee3fd4f73f77c8f670311b9f67df55f85a63f48765738",
+      "bytes": 51996,
       "executable": false
     },
     "firmware/src/editor_dsyn.c": {
@@ -1313,8 +1343,8 @@
       "executable": false
     },
     "firmware/src/felucca.c": {
-      "sha256": "9290c79a3c9dd70e6f57316246ad35b1805058ea7b1e0de1b50a14d0a70d869a",
-      "bytes": 7147,
+      "sha256": "f059b834eefaaaf0c8db22f9e01d657e81a8ac4647133ce396b55030cd981a6c",
+      "bytes": 7247,
       "executable": false
     },
     "firmware/src/fm6_bank.c": {
@@ -1338,8 +1368,8 @@
       "executable": false
     },
     "firmware/src/granular.c": {
-      "sha256": "4b31c30b68e4d1dcb2d5e36a6acbc330a83f3093169d79b9c5a239c4403bd5f7",
-      "bytes": 13301,
+      "sha256": "585651688d8b076ee6efe30aa754c99cfa484242d6cd2e7ae53ae96d776f613a",
+      "bytes": 13308,
       "executable": false
     },
     "firmware/src/icons.c": {
@@ -1358,8 +1388,8 @@
       "executable": false
     },
     "firmware/src/main.c": {
-      "sha256": "c758e2a8fc56e6f5fa51f568423b6ee541210e4cbac6bc03d0eaf80c6a46c638",
-      "bytes": 19066,
+      "sha256": "c7f0406e46dae84b9144d8cd09a85fd15ddee7f99e4292367f9ae876f0db9f34",
+      "bytes": 19126,
       "executable": false
     },
     "firmware/src/midi_uart.c": {
@@ -1422,14 +1452,19 @@
       "bytes": 24726,
       "executable": false
     },
+    "firmware/src/reader_usb.c": {
+      "sha256": "663b3ab595f96747073df660c711fe8f69fe0c315bd036c044bfb76b207dd994",
+      "bytes": 1594,
+      "executable": false
+    },
     "firmware/src/recovery.c": {
       "sha256": "784190c88e3a09a5bd938313ee525a8153df6eecaee64da7ef2ef1b8bcbe4cc9",
       "bytes": 2967,
       "executable": false
     },
     "firmware/src/scratch.h": {
-      "sha256": "b05b24043e74851bd6e890afb3ca1022ee038e4e2937dd2787d36f6b7b1a9fd5",
-      "bytes": 1622,
+      "sha256": "50cbd4efc940e601263fba4f4b2f4896098140e28c3f2c84ba556f9e9cdc2d8b",
+      "bytes": 1727,
       "executable": false
     },
     "firmware/src/seq.c": {
@@ -1438,8 +1473,8 @@
       "executable": false
     },
     "firmware/src/slicer.c": {
-      "sha256": "b3e9f0cc0e0a7d45ea280cf74f355157f833f6595ca6fc2819a44e39b85ed461",
-      "bytes": 10044,
+      "sha256": "9f30936626804c606fb5af57dabd594246dfc5d743a382fb88935723fe097dd4",
+      "bytes": 10051,
       "executable": false
     },
     "firmware/src/song_library.c": {
@@ -1463,23 +1498,23 @@
       "executable": false
     },
     "firmware/src/ui.c": {
-      "sha256": "7850f5ec0f5e52421da93c90847cb47ff3b548902155eaef68ad00bd2274ae0d",
-      "bytes": 51413,
+      "sha256": "c0125f47517f95ef56988a59733d3ef968a36ff1331d4917ae96f29fb0e704f6",
+      "bytes": 51479,
       "executable": false
     },
     "firmware/src/ui_draw.c": {
-      "sha256": "5ca297b608098c3ebde4ea8aa6b4a16736f815c0c082101fbe1882f209b36b2f",
-      "bytes": 52840,
+      "sha256": "8319407be2d69e0216ec60f2be91508e3912c9977051c76c0ea4f199a61d446a",
+      "bytes": 52918,
       "executable": false
     },
     "firmware/src/ui_input.c": {
-      "sha256": "4233a0aa36fcb8effda374ebf264998af37036fc4189580501f7b03829f13650",
-      "bytes": 61291,
+      "sha256": "b5c30ecedfc871fd51c2631a1901f375af80bd5c28b3ba5ffadada1a166896e7",
+      "bytes": 61617,
       "executable": false
     },
     "firmware/src/ui_layers.c": {
-      "sha256": "c9b238b66aa7e9d48158ade05cc97a23510094d3870723985e0300d03803c1e7",
-      "bytes": 52236,
+      "sha256": "1684c973bb046bc2f7b2cdf3ffcfda6e2535f2c6a67fbe262f7fbcdb5a85dbaa",
+      "bytes": 52318,
       "executable": false
     },
     "firmware/src/ui_menu.c": {
@@ -1493,8 +1528,8 @@
       "executable": false
     },
     "firmware/src/ui_studio.c": {
-      "sha256": "577cb525b2c3cb0b2f4ab674d5769f9bfd8a86241b51c6491ca630ee4ef00c07",
-      "bytes": 45730,
+      "sha256": "9429fb325e2f884bf8818e152ca5faa7fbef7e8c3bf33a0e01c1968ee8b1fe1f",
+      "bytes": 45929,
       "executable": false
     },
     "firmware/src/ui_vis.c": {
@@ -1523,7 +1558,7 @@
       "executable": false
     },
     "firmware/src/version.h": {
-      "sha256": "6674f834c32a7f369c51faed7b19893c31d579847cc0f01d2bd7ef2adf156978",
+      "sha256": "77a7a14f7cb0a58a3202080c0810258517b1f093587300e403870d59af5c97c8",
       "bytes": 214,
       "executable": false
     },
@@ -1532,9 +1567,14 @@
       "bytes": 41251,
       "executable": false
     },
+    "firmware/words.tsv": {
+      "sha256": "5691c585586096a40699dbd1d5f07aa4536c2d6168abc5fc8b07dfbe1f98c3f7",
+      "bytes": 7467,
+      "executable": false
+    },
     "fmhub.json": {
-      "sha256": "b5b6ed22f357087872913eaa18b01fa973103b6f8ec57e5be6e713897899df8f",
-      "bytes": 940,
+      "sha256": "0875db90d86ce11d5e3f039428cf0c725f3c19a675390239ac1f22333e38882a",
+      "bytes": 923,
       "executable": false
     },
     "tests/_cap26.c": {
@@ -1618,8 +1658,8 @@
       "executable": false
     },
     "tests/editor_host.c": {
-      "sha256": "b2d3df89beceb8c9677c6457da942eb13f5485efdd77de30ec375a498be4bb7e",
-      "bytes": 14239,
+      "sha256": "ccbdf2167df2b600f18ca87b2a442a5a0f1c65eb3e2b897ecd86928edff5e6a5",
+      "bytes": 14751,
       "executable": false
     },
     "tests/editor_repro.c": {
@@ -1847,6 +1887,26 @@
       "bytes": 10241,
       "executable": false
     },
+    "tests/reader-allow.txt": {
+      "sha256": "10c64d1436a26d1c3a684606cccb210c452712694ff2b08c2006cdaf4089dcc0",
+      "bytes": 203,
+      "executable": false
+    },
+    "tests/reader_link.mjs": {
+      "sha256": "d9bf91b3e71ae2c792081c09542d38f8e4a6c8cb17a7dbe95c995c7bb875a25c",
+      "bytes": 2156,
+      "executable": false
+    },
+    "tests/reader_test.c": {
+      "sha256": "adab8b5d47e7d76e18202d10a3990df21e0d2e002714225e3d0f1e5f0d03669d",
+      "bytes": 11491,
+      "executable": false
+    },
+    "tests/reader_toasts.py": {
+      "sha256": "1744287ad559fc46077262c354b0d97d4e9a504a92b295b8dd47abb91093ac81",
+      "bytes": 630,
+      "executable": false
+    },
     "tests/recovery_test.c": {
       "sha256": "e736d33ae3596282827ab7db95ed13395240689c02c599172964fc4561f2d34a",
       "bytes": 5363,
@@ -1867,9 +1927,14 @@
       "bytes": 562,
       "executable": true
     },
+    "tests/run_reader.sh": {
+      "sha256": "9f317264e1f6fb29ce8229aca6b1324854dad12261ede5b93e111959fd54ff7e",
+      "bytes": 1278,
+      "executable": true
+    },
     "tests/run_tests.sh": {
-      "sha256": "1e53e103fcb1f913c95ef0f0f2e195824a041e0f96ce0b8b3fe8bd10d387e174",
-      "bytes": 24063,
+      "sha256": "dbbdcc326c23639ea5ef5cfab283bb7f2d893bf63db43ccac5a6873efc20bd35",
+      "bytes": 24148,
       "executable": false
     },
     "tests/sample_pitch_test.c": {
@@ -1885,6 +1950,11 @@
     "tests/scale_test.c": {
       "sha256": "2944e96ea82c93b9527b5c705a69f8b6a9fb0fa36bc83bd56c243a9108c0e832",
       "bytes": 16357,
+      "executable": false
+    },
+    "tests/scenarios/reader.sr": {
+      "sha256": "f0a612686ae1c8a396f9a25933bde58a7958f441f88114f7689dfb0ddd96460b",
+      "bytes": 494,
       "executable": false
     },
     "tests/seq2_test.c": {
@@ -2013,8 +2083,8 @@
       "executable": false
     },
     "tests/usb_host_output_test.c": {
-      "sha256": "3ebdee11ea294179b7c2855ca1e7b27b90bc727c9ed5599e604d32b2b0eba650",
-      "bytes": 13610,
+      "sha256": "e2a9e4fa1f3ca365e4ba1b96c11937d38a99765d79f489cdda606390dd4f3ad5",
+      "bytes": 13990,
       "executable": false
     },
     "tests/userkit_test.c": {
@@ -2023,13 +2093,13 @@
       "executable": false
     },
     "tools/build.py": {
-      "sha256": "8745239d5e7f028a3ddf64bb5b1247dfe7ea3f778f5409642040ae3449d26ee4",
-      "bytes": 17483,
+      "sha256": "1b279d4ee3f0935b4e7afb1723a2c4f970e46c129dd9a4953b2768047266026d",
+      "bytes": 17814,
       "executable": false
     },
     "tools/build_preview.py": {
-      "sha256": "76fc0cfe69e644366ed19aa70edd51e70e055131589dd74d862321507095c870",
-      "bytes": 3587,
+      "sha256": "63d20649ce7b5dc13b41a6dec5b1e80b066bb54c79fc25ef3eedd960d8911bef",
+      "bytes": 3775,
       "executable": false
     },
     "tools/build_windows.py": {
@@ -2038,8 +2108,8 @@
       "executable": false
     },
     "tools/check_pages_site.py": {
-      "sha256": "f35a3c9262cc28e4975dbfecd3445a4bf7d01bf1b709f22289ea25aa6d52ad27",
-      "bytes": 4757,
+      "sha256": "40c7a27b8efd3ece05c81b1c988b48419d2b1d1378fe96616ef57b7f24b5d1f1",
+      "bytes": 5070,
       "executable": false
     },
     "tools/check_public_export.py": {
@@ -2137,6 +2207,11 @@
       "bytes": 5214,
       "executable": false
     },
+    "tools/gen_words.py": {
+      "sha256": "5e28af75e561efb95c73909b2cea8418fae9e11fc80a9c5b95b16419731330d9",
+      "bytes": 5011,
+      "executable": false
+    },
     "tools/get_toolchain.sh": {
       "sha256": "01c997cf377aa964eceaaaa05f6e75c0df92a863297ca7d3cc4a71472764f5f3",
       "bytes": 578,
@@ -2165,6 +2240,11 @@
     "tools/make_quickguide.py": {
       "sha256": "061dacb573ca0fcca7c4a858e2c362d43843956de6fed3d678894f4b2e5c8059",
       "bytes": 9131,
+      "executable": false
+    },
+    "tools/measure_tonitor.py": {
+      "sha256": "80e5682ab1b365c52e69c2f3a16825ca8566861a062249cff03ffc0cee542a68",
+      "bytes": 3467,
       "executable": false
     },
     "tools/prepare_release.py": {
@@ -2248,13 +2328,13 @@
       "executable": false
     },
     "web/changes.html": {
-      "sha256": "83b2b312d1cfe1b3318a4f29732ef94d6da619ddc7a675bdba9147ae18c67edd",
-      "bytes": 47376,
+      "sha256": "78b892d74d7c4c4f45adadda32dfa310228238c5fbea7513a030e740b40e13ff",
+      "bytes": 49704,
       "executable": false
     },
     "web/editor.html": {
-      "sha256": "6bc72973a99456e692b32ec9bf67ca8557559314eb984233462c5052e99e146a",
-      "bytes": 998808,
+      "sha256": "1cd38269303cc50b62d711bcd87776360722e8ff271e1063fc5bb5504ff3e4c2",
+      "bytes": 998788,
       "executable": false
     },
     "web/fm1ota.js": {
@@ -2288,8 +2368,8 @@
       "executable": false
     },
     "web/index_pkg.html": {
-      "sha256": "289f997a85b2bfbb9e57a279b38975e2845d00c759412e7e5e2bc18c8c81ed97",
-      "bytes": 31967,
+      "sha256": "1badb2c105d76723a9a5c5224d8d4569e3a9ca544bb94d0b75a5bdd7875d3045",
+      "bytes": 34886,
       "executable": false
     },
     "web/licences.html": {
@@ -2298,8 +2378,8 @@
       "executable": false
     },
     "web/make_site.py": {
-      "sha256": "e3b2d194128e9f399ca930abcb114546fb0e3de7f14425a658674f98d35ed6a1",
-      "bytes": 16803,
+      "sha256": "36e055a1d3cf5967bcfebfee3b755ca31a0fa55f1daa4a161fc516950c315211",
+      "bytes": 18089,
       "executable": false
     },
     "web/midipipe.html": {
@@ -2345,6 +2425,11 @@
     "web/test_web.mjs": {
       "sha256": "d544cfb154ed432d54c2789222fe9d33186ec7e4fef765acd257b84f836b130f",
       "bytes": 147490,
+      "executable": false
+    },
+    "web/words/4b5ae9a6f8.json": {
+      "sha256": "4b5ae9a6f8b53ad8126f9cf7078da6447228fa28f0cb7d919323b94f6d9016e8",
+      "bytes": 10333,
       "executable": false
     }
   }

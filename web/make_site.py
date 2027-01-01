@@ -4,7 +4,8 @@
 """Make the site (GitHub Pages):
 
   index.html                  redirect to the installer
-  firmware/felucca-VER.fwsc   the package
+  firmware/sloop-VER.fwsc     the package
+  words/HASH.json             immutable FM-1 reader dictionaries
   webapp/installer/index.html index_pkg.html with fm1pkg.js, fm1ota.js and the metadata inlined
   webapp/changes/index.html   piterfly vs SLOOP comparison (+ logo/screenshots)
   webapp/editor/index.html    editor.html (+ fukiai.ttf, FUKIAI-LICENSE.txt)
@@ -121,6 +122,8 @@ def app_files(out, version, fw_name):
     for f in ("preview.js", "preview-worklet.js", "sloop-preview.wasm"):
         if (app / "editor" / f).exists():
             keep["editor/" + f] = app / "editor" / f
+    for dictionary in (out / "words").glob("*.json"):
+        keep["../words/" + dictionary.name] = dictionary
     keep["changes/"] = app / "changes" / "index.html"
     for asset in ("changes.css", "midipipe.html", "midi-rig.svg"):
         keep["changes/" + asset] = app / "changes" / asset
@@ -168,6 +171,22 @@ def main(pkg, version, out, release_dir=None):
     if b"FELUCCA-LOADER-1" not in raw:              # marker of firmware/loader
         raise SystemExit(f"{pkg}: no Felucca update loader in it")
     html = (HERE / "index_pkg.html").read_text(encoding="utf-8")
+    release = re.match(r"^(\d+)\.(\d+)\.", version)
+    reader = release and tuple(map(int, release.groups())) >= (1, 3)
+    if not reader:
+        html = re.sub(r"<!--READER-->.*?<!--/READER-->", "", html, flags=re.S)
+    elif release_dir:
+        # Link the dictionary embedded by URL in the matching application,
+        # even when building a site for an older release.
+        app = (Path(release_dir) / f"piterfly-{version}-app.bin").read_bytes()
+        match = re.search(rb"piterfly/words/([0-9a-f]{10})\.json", app)
+        if not match:
+            raise ValueError("Missing FM-1 reader dictionary URL in the app")
+        wid = match[1].decode()
+        words = HERE / "words" / f"{wid}.json"
+        if hashlib.sha256(words.read_bytes()).hexdigest()[:10] != wid:
+            raise ValueError("Reader dictionary differs from its firmware hash")
+        html = html.replace("<!--WORDS_DOWNLOAD-->", f'<p><a download href="../../words/{wid}.json" data-t="wordsDownload">Download dictionary</a></p>')
     lib = strip_module((HERE / "fm1pkg.js").read_text(encoding="utf-8")) + "\n" + \
         strip_module((HERE / "fm1ota.js").read_text(encoding="utf-8"))
     name = f"sloop-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}.fwsc"
@@ -181,7 +200,7 @@ def main(pkg, version, out, release_dir=None):
     logo_uri = "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode()
     html = html.replace("<!--LOGO-->", f'<img src="{logo_uri}" width="446" height="304" alt="piterfly">')
     build_info = '<section id="build-info" style="border:2px solid #ffc618;padding:16px;margin:20px 0"><strong>Piterfly 1.1.0 · 7 SYNTH PARTS + DRUMS</strong><br>24 patterns · 128 SONG positions · 64 note steps · USR1 samples</section>' if version == "1.1.0" else ""
-    if version in ("1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7", "1.2.8", "1.2.9"):
+    if version in ("1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7", "1.2.8", "1.2.9") or version.startswith("1.3."):
         build_info = f'<section id="build-info" style="border:2px solid #ffc618;padding:16px;margin:20px 0"><strong>Piterfly {version} · 6 SYNTHS + 2 DRUMS</strong><br>24 patterns · 128 SONG positions · up to 8 named songs · 352 KiB shared storage<br>FUNB projects · protocol 19 · no user-sample banks</section>'
     html = html.replace("<!--BUILD_INFO-->", build_info)
     inst, ed, fw = out / "webapp" / "installer", out / "webapp" / "editor", out / "firmware"
@@ -230,6 +249,7 @@ def main(pkg, version, out, release_dir=None):
         (ed / "sloop-preview.wasm").unlink()  # never serve an old audio build as the current one
     changes = out / "webapp" / "changes"
     changes.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(HERE / "words", out / "words", dirs_exist_ok=True)
     shutil.copy(HERE / "changes.html", changes / "index.html")
     for asset in ("changes.css", "midipipe.html", "midi-rig.svg"):
         shutil.copy(HERE.parent / "assets/piterfly/midi-rig.svg" if asset == "midi-rig.svg" else HERE / asset, changes / asset)

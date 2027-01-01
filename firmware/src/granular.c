@@ -38,7 +38,7 @@ static uint8_t gf_encode(int32_t x)
     uint32_t seg = 24u - (uint32_t)__builtin_clz(a | 255u);
     return (uint8_t)(((seg << 4) | ((a >> (seg + 3u)) & 15u)) ^ sign);
 }
-static int32_t gf_decode(uint32_t u)
+static inline int32_t gf_decode(uint32_t u)
 {
     u = (~u) & 255u;
     int32_t t = (int32_t)(((u & 15u) << 3) + 132u) << ((u >> 4) & 7u);

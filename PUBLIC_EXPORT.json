@@ -1,8 +1,8 @@
 {
   "origin_repository": "https://github.com/piotrwozniak/fm1-piterfly",
-  "origin_commit": "51d6dfd5aa7856bf8e3b76ded7aa2e48db763f9d",
+  "origin_commit": "b920aaf380bdfe80b822773099f91861a2d32aed",
   "upstream_sloop_commit": "bac9c05ea7627449405aa10e48da21d75b6c8c56",
-  "export_date": "2026-11-27",
+  "export_date": "2027-01-01",
   "git_metadata_created": false,
   "inherited_git_history": false,
   "published": true,

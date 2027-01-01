@@ -44,3 +44,10 @@ in the default firmware and must not be labelled entirely CC0.
 The local release bundle carries full licence texts and sample credits. The site
 has a licences/source page; its standalone editor includes full font notices.
 The local preparation tool does not publish anything.
+
+## FM-1 screen reader
+
+firmware/src/announce.c and tools/gen_words.py are unmodified files from
+[fm1-base](https://github.com/charlesvestal/fm1-base), copyright 2026 Charles
+Vestal, under [MPL 2.0](LICENSES/MPL-2.0.txt). Their source accompanies this
+distribution at those paths. The combined firmware is distributed under GPLv3.
